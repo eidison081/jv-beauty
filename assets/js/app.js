@@ -1,0 +1,10 @@
+document.querySelector('.burger')?.addEventListener('click',()=>document.querySelector('nav').classList.toggle('open'));
+const C=window.JV_CONFIG||{};const wa=m=>'https://wa.me/'+(C.whatsapp||'')+'?text='+encodeURIComponent(m||'');
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa((C.mensagens||{})[a.dataset.wa]);a.target='_blank';a.rel='noopener'});
+document.querySelectorAll('[data-course]').forEach(a=>{const link=(C.cursos||{})[a.dataset.course];
+ if(link){a.href=link;a.target='_blank';a.rel='noopener'}else{a.href=wa('Olá! Gostaria de informações sobre o curso '+document.title.split(' — ')[0]+' da Academia JV Beauty.');a.target='_blank';a.rel='noopener'}});
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.gallery figure').forEach(f=>f.style.display=(b.dataset.f==='all'||f.dataset.cat===b.dataset.f)?'':'none')});
+const lb=document.querySelector('.lightbox');
+document.querySelectorAll('.gallery figure img').forEach(i=>i.onclick=()=>{lb.querySelector('img').src=i.src;lb.classList.add('open')});
+lb?.addEventListener('click',e=>{if(e.target!==lb.querySelector('img'))lb.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb?.classList.remove('open')});
